@@ -20448,7 +20448,13 @@ msgctxt "#36060"
 msgid "Stop video playback when the display switches off, after the idle time or from the power menu, as a television does. Music keeps playing."
 msgstr ""
 
-#empty strings from id 36061 to 36095
+#. Label of CEC setting display_off_on_deactivate: whether Kodi switches its display output off while the TV shows another source
+#: system/peripherals.xml
+msgctxt "#36061"
+msgid "Switch off display when switching to another source"
+msgstr ""
+
+#empty strings from id 36062 to 36095
 
 #. Label of setting "System / Display / Use system HDR/SDR brightness balance"
 #: system/settings/settings.xml
