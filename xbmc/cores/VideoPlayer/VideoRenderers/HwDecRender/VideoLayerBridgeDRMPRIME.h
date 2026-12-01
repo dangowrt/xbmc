@@ -23,6 +23,16 @@
 
 namespace KODI
 {
+namespace RENDERING
+{
+namespace CAPTURE
+{
+enum class CaptureFormat;
+struct CaptureLayer;
+struct CaptureResult;
+} // namespace CAPTURE
+} // namespace RENDERING
+
 namespace WINDOWING
 {
 namespace GBM
@@ -49,7 +59,22 @@ public:
   //! \brief Whether the video plane refused to show pictures of this size
   bool Refuses(uint32_t width, uint32_t height) const;
 
+  /*!
+   * \brief Capture what this bridge shows on its planes as layers of a capture
+   * of the screen, bottom first; render thread, GL context current
+   * \return false when a plane's buffer cannot be captured
+   */
+  virtual bool CaptureLayers(const KODI::RENDERING::CAPTURE::CaptureResult& screen,
+                             std::vector<KODI::RENDERING::CAPTURE::CaptureLayer>& layers);
+
 protected:
+  //! \brief Add a buffer shown at rect, in screen pixels, to the layers.
+  bool CaptureLayer(CVideoBufferDRMPRIME* buffer,
+                    const CRect& rect,
+                    KODI::RENDERING::CAPTURE::CaptureFormat format,
+                    const KODI::RENDERING::CAPTURE::CaptureResult& screen,
+                    std::vector<KODI::RENDERING::CAPTURE::CaptureLayer>& layers);
+
   std::shared_ptr<KODI::WINDOWING::GBM::CDRMAtomic> m_DRM;
 
 private:
@@ -73,6 +98,7 @@ private:
   bool PlaneAccepts(KODI::WINDOWING::GBM::CDRMPlane* plane, const Properties& properties);
 
   CRect m_destRect;
+  bool m_shown{false};
   std::optional<std::pair<std::pair<uint32_t, uint32_t>, CRect>> m_tested;
   bool m_accepted{false};
 
