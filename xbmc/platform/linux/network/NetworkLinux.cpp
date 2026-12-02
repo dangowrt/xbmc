@@ -12,6 +12,8 @@
 #include "utils/StringUtils.h"
 #include "utils/log.h"
 
+#include "platform/posix/utils/Descriptors.h"
+
 #include <algorithm>
 #include <chrono>
 #include <errno.h>
@@ -64,8 +66,7 @@ bool PingWithCommand(unsigned long remoteIp, unsigned int timeoutMs)
     if (nullFd < 0 || dup2(nullFd, STDIN_FILENO) < 0 || dup2(nullFd, STDOUT_FILENO) < 0 ||
         dup2(nullFd, STDERR_FILENO) < 0)
       _exit(127);
-    if (nullFd > STDERR_FILENO)
-      close(nullFd);
+    KODI::UTILS::POSIX::CloseDescriptorsFrom(STDERR_FILENO + 1);
 
     // Avoid ping-specific timeout options; their syntax and resolution vary by implementation.
     execlp("ping", "ping", "-n", "-c", "1", host, static_cast<char*>(nullptr));

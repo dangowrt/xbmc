@@ -18,6 +18,8 @@
 #endif
 
 #ifdef TARGET_POSIX
+#include "platform/posix/utils/Descriptors.h"
+
 #include <dirent.h>
 #include <sys/types.h>
 #include <sys/wait.h>
@@ -1675,9 +1677,7 @@ bool CUtil::Command(const std::vector<std::string>& arrArgs, bool waitExit)
       else if (child != 0)
         _exit(0);
     }
-    close(0);
-    close(1);
-    close(2);
+    KODI::UTILS::POSIX::CloseDescriptorsFrom(0);
     if (!arrArgs.empty())
     {
       char **args = (char **)alloca(sizeof(char *) * (arrArgs.size() + 3));

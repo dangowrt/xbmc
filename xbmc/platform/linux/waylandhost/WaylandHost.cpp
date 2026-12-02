@@ -12,6 +12,8 @@
 #include "WaylandSurface.h"
 #include "utils/log.h"
 
+#include "platform/posix/utils/Descriptors.h"
+
 #include <algorithm>
 #include <cerrno>
 #include <chrono>
@@ -1262,7 +1264,10 @@ void CWaylandHost::DoSpawnClient(const std::vector<std::string>& argv,
   if (pid == 0)
   {
     if (dup2(fds[1], 3) == 3)
+    {
+      KODI::UTILS::POSIX::CloseDescriptorsFrom(4);
       execvpe(args[0], args.data(), envp.data());
+    }
     _exit(127);
   }
 
