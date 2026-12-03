@@ -507,7 +507,7 @@ void CWinSystemGbm::SetColorimetry(const VideoPicture* videoPicture)
                KODI::UTILS::ColorimetryToString(scanoutColorimetry),
                KODI::UTILS::ColorimetryToString(colorimetry));
     drm->AddProperty(connector, "Colorspace", colorspace.value());
-    drm->SetActive(true);
+    drm->RequestModeset();
   }
 }
 
@@ -538,7 +538,7 @@ bool CWinSystemGbm::SetHDR(const VideoPicture* videoPicture)
     {
       CLog::LogF(LOGDEBUG, "clearing HDR_OUTPUT_METADATA");
       drm->AddProperty(connector, "HDR_OUTPUT_METADATA", 0);
-      drm->SetActive(true);
+      drm->RequestModeset();
 
       m_hdrBlob.Reset();
     }
@@ -633,7 +633,7 @@ bool CWinSystemGbm::SetHDR(const VideoPicture* videoPicture)
     }
 
     drm->AddProperty(connector, "HDR_OUTPUT_METADATA", m_hdrBlob.Get());
-    drm->SetActive(true);
+    drm->RequestModeset();
   }
 
   return m_hdrBlob.IsValid();
