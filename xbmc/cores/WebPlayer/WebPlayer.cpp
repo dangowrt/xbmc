@@ -635,7 +635,7 @@ bool CWebPlayer::InputWakesDisplay() const
       CServiceBroker::GetAppComponents().GetComponent<CApplicationPowerHandling>();
   appPower->ResetSystemIdleTimer();
   appPower->ResetScreenSaver();
-  return appPower->WakeUpScreenSaverAndDPMS();
+  return appPower->WakeUpOnInput();
 }
 
 bool CWebPlayer::DisplayAsleep() const
